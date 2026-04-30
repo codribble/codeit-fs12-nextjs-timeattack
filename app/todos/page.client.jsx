@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Loading from "../loading";
+import Loading from "./loading";
 import Link from "next/link";
 
-const TodoList = () => {
+const ClientPage = () => {
   const [todos, setTodos] = useState(null);
 
   useEffect(() => {
@@ -23,7 +23,8 @@ const TodoList = () => {
   if (!todos) return <Loading />;
 
   return (
-    <>
+    <div className="min-h-screen py-5">
+      <Link href={`/new`}>추가</Link>
       {todos.map((todo) => (
         <Link
           href={`/todos/${todo.id}`}
@@ -33,8 +34,8 @@ const TodoList = () => {
           {todo.title}
         </Link>
       ))}
-    </>
+    </div>
   );
 };
 
-export default TodoList;
+export default ClientPage;

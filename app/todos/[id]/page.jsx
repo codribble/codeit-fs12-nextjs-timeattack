@@ -1,42 +1,20 @@
-"use client";
+import ClientPage from "./page.client";
 
-import { useEffect, useState } from "react";
-import Loading from "../loading";
-import { useParams } from "next/navigation";
+export const generateMetadata = async ({ params }) => {
+  const { id } = await params;
 
-// export const generateMetadata = () => {
-//   const { id } = useParams();
+  // fetch data
+  const todo = await fetch(
+    `${process.env.NEXT_PUBLIC_API_BASE_URL}/todos/${id}`,
+  ).then((res) => res.json());
 
-//   console.log(id);
-// };
+  return {
+    title: todo.title,
+  };
+};
 
 const Todo = () => {
-  const { id } = useParams();
-  const [todo, setTodo] = useState(null);
-
-  useEffect(() => {
-    const fetchTodo = async () => {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/todos/${id}`,
-      );
-      const data = await res.json();
-
-      setTodo(data);
-    };
-
-    fetchTodo();
-  }, [id]);
-
-  console.log(todo);
-
-  if (!todo) return <Loading />;
-
-  return (
-    <div>
-      <h2>{todo.title}</h2>
-      <p>{todo.content}</p>
-    </div>
-  );
+  return <ClientPage />;
 };
 
 export default Todo;
