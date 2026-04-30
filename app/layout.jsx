@@ -3,7 +3,10 @@ import "./globals.css";
 import { Gamja_Flower } from "next/font/google";
 
 export const metadata = {
-  title: "Todo App",
+  title: {
+    template: "%s | Todo App",
+    default: "Todo App",
+  },
   description: "Next.js 타임어택",
 };
 
