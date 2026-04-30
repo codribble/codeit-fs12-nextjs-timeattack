@@ -1,7 +1,11 @@
-import React from "react";
+import ClientPage from "./page.client";
+
+export const metadata = {
+  title: "할 일 추가",
+};
 
 const CreateTodo = () => {
-  return <div>new todo</div>;
+  return <ClientPage />;
 };
 
 export default CreateTodo;

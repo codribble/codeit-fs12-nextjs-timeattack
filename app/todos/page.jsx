@@ -1,7 +1,7 @@
 import ClientPage from "./page.client";
 
 export const metadata = {
-  title: "Todo 리스트",
+  title: "할 일 목록",
 };
 
 const Todos = () => {
